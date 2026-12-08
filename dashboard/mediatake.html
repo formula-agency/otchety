@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Остаток Media Take</title>
+  <link rel="stylesheet" href="./mediatake.css">
+  <script defer src="./mediatake.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./">Отчет по базам</a>
+    <a class="back" href="./">Вернуться к отчету</a>
+  </header>
+  <main>
+    <div class="heading">
+      <div><p class="eyebrow">MEDIA TAKE</p><h1>Остаток контактов</h1><p id="updated">Загружаем данные...</p></div>
+      <a class="button" href="https://github.com/formula-agency/otchety/actions/workflows/update-reports.yml" target="_blank" rel="noopener noreferrer">Ввести новый счет</a>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+    <section class="metrics" aria-label="Текущий счет">
+      <article class="metric metric-primary"><span>Остаток</span><strong id="balance">—</strong><small>контактов</small></article>
+      <article class="metric"><span>Контактов по счету</span><strong id="capacity">—</strong><small>всего</small></article>
+      <article class="metric"><span>Поступило после фиксации</span><strong id="used">—</strong><small>контактов</small></article>
+      <article class="metric"><span>Исходный остаток</span><strong id="opening">—</strong><small id="since">на дату фиксации</small></article>
+    </section>
+    <section class="daily">
+      <div class="section-heading"><div><h2>Поступления по дням</h2><p>Новые загрузки Media Take после фиксации остатка</p></div></div>
+      <table><thead><tr><th>Дата поступления</th><th>Контакты</th></tr></thead><tbody id="days"></tbody></table>
+      <p class="empty" id="empty" hidden>После фиксации остатка поступлений пока нет.</p>
+    </section>
+    <aside><h2>Как ввести новый счет</h2><p>Нажмите «Ввести новый счет», затем в GitHub выберите <b>Run workflow</b>, укажите количество контактов в поле нового счета и снова нажмите <b>Run workflow</b>. После завершения обновления начнется отсчет по новому счету.</p></aside>
+  </main>
+</body>
+</html>

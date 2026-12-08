@@ -6,6 +6,7 @@ import path from 'node:path';
 import chain from 'stream-chain';
 import { parser as streamJsonParser } from 'stream-json';
 import { streamObject } from 'stream-json/streamers/stream-object.js';
+import { buildTracker } from './mediatake-tracker.mjs';
 
 const DEFAULT_DB_PATH = 'data/reporting-db.json';
 const DEFAULT_REPORTS_DIR = 'reports';
@@ -2691,6 +2692,17 @@ async function writeDashboardFiles(db, baseRows, dashboardDir) {
   const dataDir = path.join(dashboardDir, 'data');
   await mkdir(dataDir, { recursive: true });
   await writeFile(path.join(dataDir, 'report-data.json'), `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
+  try {
+    const account = JSON.parse(await readFile('tracker/account.json', 'utf8'));
+    const tracker = buildTracker(account, Object.values(db.bitrix_leads), (lead) => {
+      if (!inReportPeriod(db, leadUploadDate(lead)) || !hasLeadUtm(lead) || !hasEligibleReportBaseMarker(lead)) return false;
+      const utm = reportUtmFields(lead);
+      return sourceLabel(utm.utm_medium, utm.utm_source, utm.utm_campaign, utm.utm_content, utm.utm_term) === 'Media Take';
+    });
+    await writeFile(path.join(dataDir, 'mediatake-balance.json'), `${JSON.stringify(tracker, null, 2)}\n`, 'utf8');
+  } catch (error) {
+    console.error(`Media Take tracker not generated: ${error.message}`);
+  }
 }
 
 function buildGoogleWorksheets(db) {
